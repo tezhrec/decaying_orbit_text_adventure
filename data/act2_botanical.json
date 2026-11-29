@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "id": "act2_botanical",
+    "title": "Overgrown Outpost",
+    "startRoom": "crash_site",
+    "carryOverItems": ["clipboard", "pry_bar", "tug_slate"],
+    "intro": "The ISV Kestrel gouges a smoking trench across Vespera-IV's iron-storm plains and grinds to a halt fifty meters from a cracked geodesic dome marked DOME 4. Your hull is toast, your suit O2 is bleeding out, and violet lightning crackles across the dust.",
+    "meter": {
+      "label": "O2",
+      "unit": "%",
+      "start": 100,
+      "critical": 0,
+      "dropPerTurn": 2,
+      "criticalMessage": "Your suit O2 flatlines at 0%. Frost blooms across the inside of your faceplate as warm violet vines coil gently around your boots. TUG-OS chimes faintly: 'Unscheduled botanical integration in progress.' — ENDING: ROOTBOUND.",
+      "warnings": [
+        {
+          "threshold": 60,
+          "message": "[O2 60%] Your rebreather clicks into reserve cycling. TUG-OS notes: 'Atmosphere outside is 19 percent iron dust and 100 percent hostile. Locate a working air scrubber.'"
+        },
+        {
+          "threshold": 30,
+          "message": "[O2 30%] Every breath tastes sharp and metallic. Warning chevrons blink at the edge of your visor."
+        },
+        {
+          "threshold": 12,
+          "message": "[O2 12%] Your lungs burn and your vision narrows to a tunnel. The airlock scrubber—or that shuttle—is your last chance."
+        }
+      ]
+    },
+    "ai": {
+      "name": "TUG-OS v4.2",
+      "unknownCommand": "TUG-OS: 'Action not covered under Planetary Crash Survival Protocol 4-F. Use standard salvage commands.'",
+      "lockedExitDefault": "TUG-OS: 'Path obstructed by unapproved planetary biomass.'"
+    }
+  },
+  "rooms": {
+    "crash_site": {
+      "name": "Kestrel Crash Site",
+      "description": "The bent hull of the ISV Kestrel hisses in the red dust beneath sheets of magnetic lightning. Through the blown cockpit canopy, a ruggedized backup slate and an industrial UV lamp sit loose on the deck. East across the trench stands the lit hatch of Dome 4's Airlock Vestibule.",
+      "exits": {
+        "east": { "target": "airlock_vestibule" }
+      },
+      "items": ["tug_slate", "uv_lamp"],
+      "targets": {
+        "kestrel_wreck": {
+          "aliases": ["kestrel", "wreck", "ship", "hull", "tug"],
+          "description": "The spine is snapped in two. The Kestrel isn't flying again, but her hull saved your life."
+        }
+      }
+    },
+    "airlock_vestibule": {
+      "name": "Airlock Vestibule",
+      "description": "A damp decontamination chamber humming with stale, earthy heat. An intact Wall Air Scrubber blinks green beside a row of abandoned bio-suits. The Crash Site lies west, and a pressure door opens east into the Main Biodome.",
+      "exits": {
+        "west": { "target": "crash_site" },
+        "east": { "target": "main_biodome" }
+      },
+      "items": ["botanist_log"],
+      "targets": {
+        "air_scrubber": {
+          "aliases": ["scrubber", "o2", "air", "station", "refill"],
+          "description": "An emergency oxygen recharge manifold. Type 'use scrubber' to top off your suit O2 tank.",
+          "requiredItem": null,
+          "repeatable": true,
+          "meterRestore": 40,
+          "onUseMessage": "You lock your suit hose onto the manifold. Cold, filtered oxygen hisses into your tank, restoring +40% O2. TUG-OS: 'Breathing privileges temporarily extended.'"
+        }
+      }
+    },
+    "main_biodome": {
+      "name": "Main Biodome",
+      "description": "Towering violet vines choke the curved glass ceiling, pulsing with faint blue arcs of static. A wall of thick Strangler Vines seals the northern archway to the Reactor Root Core. To the south, hardened roots have welded the Landing Pad bulkhead shut. The Airlock Vestibule is west, and the Hydroponics Lab is east.",
+      "exits": {
+        "west": { "target": "airlock_vestibule" },
+        "east": { "target": "hydroponics_lab" },
+        "north": {
+          "target": "reactor_core",
+          "locked": true,
+          "requiredFlag": "vines_pacified",
+          "lockedMessage": "Electrified violet vines whip across the archway, spitting blue sparks. Touching them bare-handed will fry your suit."
+        },
+        "south": {
+          "target": "landing_pad",
+          "locked": true,
+          "requiredItem": "hydraulic_cutter",
+          "lockedMessage": "Petrified alien roots have fused the Landing Pad bulkhead shut. You need heavy hydraulic jaws to shear through them.",
+          "unlockMessage": "You clamp the Hydraulic Cutter onto the petrified roots and squeeze. With a wet crack and a shriek of steel, the roots part and the Landing Pad hatch swings wide."
+        }
+      },
+      "items": [],
+      "targets": {
+        "strangler_vines": {
+          "aliases": ["vines", "archway", "roots", "flora", "north"],
+          "description": "Thick, bioluminescent tendrils woven tight across the northern Reactor Core archway. They twitch away from even the dim beam of your helmet light.",
+          "requiredItem": "uv_lamp",
+          "consumeItem": false,
+          "setsFlag": "vines_pacified",
+          "unlocksExit": { "room": "main_biodome", "direction": "north" },
+          "onUseMessage": "You crank the Industrial UV Lamp to full output. The violet vines hiss and recoil violently into the ceiling rafters, clearing the northern passage to the Reactor Root Core. TUG-OS: 'Aggressive landscaping logged.'",
+          "alreadyUsedMessage": "The strangler vines stay curled tightly against the upper girders, avoiding the lingering UV glare."
+        }
+      }
+    },
+    "hydroponics_lab": {
+      "name": "Hydroponics Lab",
+      "description": "Rows of cracked growth tanks spill glowing moss across the grating. A dense curtain of golden Spore Mist clogs the northern corridor to the Cryo Seed Vault. A service ladder drops down to the Thermal Sub-Level, and the Main Biodome is west.",
+      "exits": {
+        "west": { "target": "main_biodome" },
+        "down": { "target": "thermal_sublevel" },
+        "north": {
+          "target": "seed_vault",
+          "locked": true,
+          "requiredFlag": "spores_vented",
+          "lockedMessage": "TUG-OS: 'Spore density ahead exceeds suit filter rating by 400 percent. Vent the lab atmosphere from the Thermal Sub-Level before proceeding.'"
+        }
+      },
+      "items": ["valve_wheel"],
+      "targets": {
+        "spore_curtain": {
+          "aliases": ["spores", "mist", "fog", "curtain"],
+          "description": "Swirling golden pollen hanging thick in the humid air. Overhead exhaust ducts are dead—controlled by the thermal manifold below."
+        }
+      }
+    },
+    "thermal_sublevel": {
+      "name": "Thermal Sub-Level",
+      "description": "Sweating geothermal pipes rattle beneath the floor grating. Against the bulkhead sits the main Exhaust Vent Manifold, its valve stem sheared bare. An evac engineer's tool pouch lies near the ladder leading up to the Hydroponics Lab.",
+      "exits": {
+        "up": { "target": "hydroponics_lab" }
+      },
+      "items": ["shuttle_igniter"],
+      "targets": {
+        "vent_manifold": {
+          "aliases": ["manifold", "vent", "pipes", "stem", "valve"],
+          "description": "The manual purge valve for the Hydroponics Lab exhaust fans. Its iron handwheel is missing.",
+          "requiredItem": "valve_wheel",
+          "consumeItem": true,
+          "setsFlag": "spores_vented",
+          "unlocksExit": { "room": "hydroponics_lab", "direction": "north" },
+          "onUseMessage": "You seat the Iron Valve Wheel onto the stem and wrench it open. High-pressure steam screams through the ducts, sucking the golden spore mist cleanly out of the Hydroponics Lab overhead.",
+          "alreadyUsedMessage": "The exhaust manifold roars steadily, keeping the upper lab air clear."
+        }
+      }
+    },
+    "seed_vault": {
+      "name": "Cryo Seed Vault",
+      "description": "A frost-rimmed storage chamber spared from the overgrowth. Racks of dead Earth seeds line the walls beside an emergency maintenance locker and a pressurized coolant rack. The Hydroponics Lab is south.",
+      "exits": {
+        "south": { "target": "hydroponics_lab" }
+      },
+      "items": ["hydraulic_cutter", "cryo_canister"],
+      "targets": {
+        "specimen_archive": {
+          "aliases": ["archive", "seeds", "racks", "locker"],
+          "description": "A frosted manifest reads: 'SPECIMEN V-4 (VESPERA CONDUCTIVE FLORA). WARNING: DO NOT EXPOSE TO FUSION CORE RADIATION. EXHIBITS LONG-RANGE ELECTROMAGNETIC MIMICRY.'"
+        }
+      }
+    },
+    "reactor_core": {
+      "name": "Reactor Root Core",
+      "description": "Heat washes over your visor. Dome 4's fusion reactor is completely wrapped in a colossal, pulsing Root Nexus that drinks raw current and beams violet lightning straight up through the cracked dome roof toward orbit. The Main Biodome is south.",
+      "exits": {
+        "south": { "target": "main_biodome" }
+      },
+      "items": [],
+      "targets": {
+        "root_nexus": {
+          "aliases": ["nexus", "reactor", "core", "brain", "roots"],
+          "description": "A glowing mass of conductive roots fused around the reactor's open coolant port. It pulses in exact rhythm with the storm tearing across Vespera-IV's sky.",
+          "requiredItem": "cryo_canister",
+          "consumeItem": true,
+          "setsFlag": "storm_silenced",
+          "onUseMessage": "You jam the Cryo-Coolant Canister into the reactor port and twist. Liquid nitrogen floods the Root Nexus in a roaring cloud of white vapor. The violet pulse shatters into silent frost—and above the cracked dome, Vespera-IV's magnetic lightning dies instantly. TUG-OS: 'Planetary interference terminated. Good hustle.'",
+          "alreadyUsedMessage": "The Root Nexus is encased in silent, glistening blue ice. The reactor hums cleanly on standby."
+        }
+      }
+    },
+    "landing_pad": {
+      "name": "Exterior Landing Pad",
+      "description": "Red grit whips across scarred ferro-concrete. Anchored to the center of the pad sits a dusty corporate Evac Shuttle, its hull intact and boarding ramp lowered. The Main Biodome lies north.",
+      "exits": {
+        "north": { "target": "main_biodome" }
+      },
+      "items": [],
+      "targets": {
+        "evac_shuttle": {
+          "aliases": ["shuttle", "ship", "ramp", "console", "cockpit"],
+          "description": "A rugged two-seat orbital hopper. Its fuel tanks are full, but the cockpit breaker panel is missing its main Shuttle Igniter.",
+          "requiredItem": "shuttle_igniter",
+          "consumeItem": true,
+          "triggersEnding": true,
+          "act2Transition": {
+            "nextChapter": "act2_station",
+            "flagRequired": "storm_silenced",
+            "withFlagMessage": "You slot the Shuttle Igniter home and fire the Evac Rocket. With Dome 4's Root Nexus frozen, the skies clear as you climb into high orbit and lock onto Relay Station Orpheus's docking beacon.",
+            "withoutFlagMessage": "You slot the Shuttle Igniter home and punch the Evac Rocket straight through the raging magnetic storm. Half your instruments fry on ascent, forcing an emergency auto-dock with Relay Station Orpheus overhead."
+          },
+          "act3Finale": {
+            "rescueLaunchText": "You slot the Shuttle Igniter home and ignite the pad's long-range Rescue Rocket, punching clear of Vespera-IV's gravity well toward the corporate Recovery Rover holding station just outside orbit."
+          }
+        }
+      }
+    }
+  },
+  "act3Override": {
+    "intro": "Orpheus's armored Lifeboat Pod slams into Vespera-IV's iron-storm plains and skids to a halt fifty meters from a cracked geodesic dome marked DOME 4. Your retro-thrusters are spent, your suit O2 is bleeding out, and violet lightning crackles across the dust.",
+    "rooms": {
+      "crash_site": {
+        "name": "Lifeboat Landing Zone",
+        "description": "The scarred Orpheus Lifeboat Pod hisses in the red dust beneath sheets of magnetic lightning. Through the blown hatch, an industrial UV lamp sits loose on the deck. East across the trench stands the lit hatch of Dome 4's Airlock Vestibule.",
+        "items": ["uv_lamp"],
+        "targets": {
+          "lifeboat_pod": {
+            "aliases": ["pod", "lifeboat", "wreck", "ship"],
+            "description": "The pod's heat shield is spent and its retro-thrusters are fused shut. It got you down in one piece, but it isn't flying back up."
+          }
+        }
+      }
+    }
+  },
+  "items": {
+    "tug_slate": {
+      "name": "TUG-OS Backup Slate",
+      "aliases": ["slate", "tug-os", "tablet", "ai"],
+      "description": "Yanked straight from the Kestrel's cracked dash. Screen reads: 'TUG-OS PORTABLE MODE. Objective: Locate orbital-capable craft. Secondary: Investigate why local shrubbery possesses a stronger radio signal than our ship.'",
+      "portable": true
+    },
+    "uv_lamp": {
+      "name": "Industrial UV Lamp",
+      "aliases": ["lamp", "uv", "light", "torch"],
+      "description": "A heavy-duty ultraviolet hull-inspection lamp salvaged from the Kestrel. Emits blinding shortwave UV.",
+      "portable": true
+    },
+    "botanist_log": {
+      "name": "Botanist's Field Tablet",
+      "aliases": ["log", "tablet", "notes", "datapad"],
+      "description": "Final entry from Dr. H. Okafor: 'V-4 recoils from high-intensity UV and goes dormant under cryo-coolant. It already bridged the fusion core—we're evacuating via the south pad before the EM storm seals the sky.'",
+      "portable": true
+    },
+    "valve_wheel": {
+      "name": "Iron Valve Wheel",
+      "aliases": ["wheel", "valve", "handle"],
+      "description": "A red cast-iron handwheel snapped off the Thermal Sub-Level exhaust manifold.",
+      "portable": true
+    },
+    "shuttle_igniter": {
+      "name": "Shuttle Igniter Module",
+      "aliases": ["igniter", "module", "capacitor", "key"],
+      "description": "A shielded solid-state ignition block tagged 'PAD EVAC SHUTTLE — KEEP DRY.'",
+      "portable": true
+    },
+    "hydraulic_cutter": {
+      "name": "Hydraulic Root Cutter",
+      "aliases": ["cutter", "jaws", "shears", "hydraulics"],
+      "description": "Pneumatic rescue jaws rated to shear through steel rebar or petrified alien roots.",
+      "portable": true
+    },
+    "cryo_canister": {
+      "name": "Cryo-Coolant Canister",
+      "aliases": ["canister", "cryo", "coolant", "nitrogen"],
+      "description": "A pressurized cylinder of liquid nitrogen fitted with a standard fusion-core service nozzle.",
+      "portable": true
+    }
+  }
+}

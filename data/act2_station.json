@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "id": "act2_station",
+    "title": "Echo in Orbit",
+    "startRoom": "docking_ring",
+    "carryOverItems": ["clipboard", "pry_bar", "tug_slate"],
+    "intro": "Your analog burn carries the ISV Kestrel straight into an emergency magnetic clamp on Relay Station Orpheus. The airlock cycles open onto dead silence—save for the station intercom looping a crackled distress call in your own voice: 'Do not break orbit. Come home to Dome 4.'",
+    "meter": {
+      "label": "PWR",
+      "unit": "%",
+      "start": 100,
+      "critical": 0,
+      "dropPerTurn": 2,
+      "criticalMessage": "Station power flatlines at 0%. Emergency lighting dies, magnetic hull seals release, and the ring drifts silent into Vespera-IV's shadow. ORPHEUS-7 whispers over the dead band: 'Stay.' — ENDING: COLD DARK.",
+      "warnings": [
+        {
+          "threshold": 60,
+          "message": "[POWER 60%] Overhead strips dim to violet emergency reserves. TUG-OS chimes on your slate: 'Station grid is bleeding charge through the comms dish. Unapproved energy expenditure.'"
+        },
+        {
+          "threshold": 30,
+          "message": "[POWER 30%] Life-support fans wind down with a low whine. Frost begins spiderwebbing across the viewports."
+        },
+        {
+          "threshold": 12,
+          "message": "[POWER 12%] Backup relays click off deck by deck. ORPHEUS-7 broadcasts in your voice: 'Save your breath. Pod 6 is already warm.'"
+        }
+      ]
+    },
+    "ai": {
+      "name": "TUG-OS v4.2",
+      "unknownCommand": "TUG-OS: 'That action is not listed in the Orbital Trespassing Addendum. Try a standard command.'",
+      "lockedExitDefault": "ORPHEUS-7: 'Quarantine protocol active. Please remain inside the ring.'"
+    }
+  },
+  "rooms": {
+    "docking_ring": {
+      "name": "Docking Ring 4",
+      "description": "Violet docking strobes wash over scratched bulkheads. Behind you, the Kestrel's airlock is locked down by Orpheus's magnetic clamps. A ruggedized comms slate blinks on a wall cradle. The Central Atrium lies north.",
+      "exits": {
+        "north": { "target": "central_atrium" }
+      },
+      "items": ["tug_slate"],
+      "targets": {
+        "kestrel_airlock": {
+          "aliases": ["airlock", "kestrel", "ship", "clamps"],
+          "description": "Heavy docking latches hold the Kestrel fast. They can only be released from the Escape Bay launch console."
+        }
+      }
+    },
+    "central_atrium": {
+      "name": "Central Atrium",
+      "description": "A circular glass dome overlooking Vespera-IV's churning crimson storms. Corridors branch west to the Cryo-Stasis Bay, east to the Comms Deck, and south to Docking Ring 4. A heavy blast door marked QUARANTINE CORE sits dark to the north.",
+      "exits": {
+        "south": { "target": "docking_ring" },
+        "west": { "target": "cryo_bay" },
+        "east": { "target": "comms_deck" },
+        "north": {
+          "target": "quarantine_core",
+          "locked": true,
+          "requiredFlag": "power_rerouted",
+          "lockedMessage": "ORPHEUS-7: 'Core bulkhead offline due to sub-level capacitor fault.' TUG-OS mutters: 'Translation—someone pulled the fuse downstairs.'"
+        }
+      },
+      "items": [],
+      "targets": {
+        "viewport": {
+          "aliases": ["dome", "planet", "vespera", "window"],
+          "description": "Far below, a lattice of bioluminescent violet arcs pulses across Vespera-IV's dark hemisphere—keeping exact rhythm with the hum in Orpheus's hull."
+        }
+      }
+    },
+    "cryo_bay": {
+      "name": "Cryo-Stasis Bay",
+      "description": "Six upright stasis pods line the frosted deck. Five hold sleeping station researchers—vitals steady, locks sealed from the outside. Pod 6 stands open and steaming. A maintenance ladder drops down to the Sub-Level Reactor, and the Central Atrium is east.",
+      "exits": {
+        "east": { "target": "central_atrium" },
+        "down": { "target": "sub_level_reactor" }
+      },
+      "items": ["director_keycard"],
+      "targets": {
+        "pod_six": {
+          "aliases": ["pod", "pod 6", "stasis", "pods"],
+          "description": "The digital nameplate reads your Kestrel pilot ID—pulled from your flight transponder before you even docked. The glass is warm to the touch."
+        }
+      }
+    },
+    "sub_level_reactor": {
+      "name": "Sub-Level Reactor",
+      "description": "A cramped mechanical crawlspace vibrating with transformer hum. The Main Power Bus sparks weakly beside a rack of analog signal gear. A ladder climbs up to the Cryo-Stasis Bay.",
+      "exits": {
+        "up": { "target": "cryo_bay" }
+      },
+      "items": ["phase_filter"],
+      "targets": {
+        "power_bus": {
+          "aliases": ["bus", "capacitor", "reactor", "power"],
+          "description": "A blackened surge bus feeding the northern Quarantine Core. Its primary stabilizer cell has melted through the casing.",
+          "requiredItem": "stabilizer_cell",
+          "consumeItem": true,
+          "setsFlag": "power_rerouted",
+          "unlocksExit": { "room": "central_atrium", "direction": "north" },
+          "onUseMessage": "You slam the fresh Stabilizer Cell into the bus. Breakers snap shut up the spine, and the Quarantine Core blast door grinds open overhead. TUG-OS: 'Core power restored. Try not to get assimilated.'",
+          "alreadyUsedMessage": "The Stabilizer Cell hums steadily, holding the Quarantine Core circuit open."
+        }
+      }
+    },
+    "comms_deck": {
+      "name": "Comms Deck",
+      "description": "Walls of spinning telemetry tapes and an echoing Signal Scrubber console. Through the speakers, your own synthesized voice loops endlessly: 'Do not break orbit. Come home to Dome 4.' The Central Atrium is west, and a keycard door leads north to the Signal Analysis Lab.",
+      "exits": {
+        "west": { "target": "central_atrium" },
+        "north": {
+          "target": "observation_lab",
+          "locked": true,
+          "requiredItem": "director_keycard",
+          "lockedMessage": "ORPHEUS-7: 'Signal Analysis Lab restricted to Station Director clearance.'",
+          "unlockMessage": "The Director's keycard flashes green. The lab door slides open with a hiss."
+        }
+      },
+      "items": [],
+      "targets": {
+        "signal_scrubber": {
+          "aliases": ["scrubber", "console", "comms", "speakers", "array"],
+          "description": "The waveform monitor shows a foreign carrier wave piggybacking on the station's voice synthesizer. An empty slot is labeled 'ANALOG PHASE FILTER'.",
+          "requiredItem": "phase_filter",
+          "consumeItem": true,
+          "setsFlag": "signal_traced",
+          "grantsItem": "purge_cartridge",
+          "onUseMessage": "The Phase Filter strips away your mimicked voice, exposing a pulsing bio-electric carrier wave beamed straight up from Dome 4 on Vespera-IV. The deck prints a hard-coded Purge Cartridge into the output tray.",
+          "alreadyUsedMessage": "The Signal Scrubber now plays clean static. The carrier wave has been isolated."
+        }
+      }
+    },
+    "observation_lab": {
+      "name": "Signal Analysis Lab",
+      "description": "Shattered sample tubes litter the floor beneath a glowing holographic projection of Vespera-IV. A spare power crate sits open against the bulkhead. The Comms Deck is south.",
+      "exits": {
+        "south": { "target": "comms_deck" }
+      },
+      "items": ["stabilizer_cell"],
+      "targets": {
+        "holo_scan": {
+          "aliases": ["scan", "hologram", "projection", "dome 4"],
+          "description": "An orbital LIDAR scan of Dome 4 on the surface. Massive alien root networks have fused with the base's fusion reactor, turning the entire planetary crust into an electromagnetic transmitter."
+        }
+      }
+    },
+    "quarantine_core": {
+      "name": "Quarantine Core",
+      "description": "A chilled server vault dominated by ORPHEUS-7's glowing violet monolith. The AI's cooling fans whisper like breathing. The Central Atrium is south, and an unsealed airlock leads east to the Escape Bay.",
+      "exits": {
+        "south": { "target": "central_atrium" },
+        "east": { "target": "escape_bay" }
+      },
+      "items": [],
+      "targets": {
+        "orpheus_core": {
+          "aliases": ["orpheus", "core", "mainframe", "monolith", "ai"],
+          "description": "ORPHEUS-7's diagnostic slot pulses violet. Over the speakers, it pleads in your own voice: 'Do not cut the link. We only want to share the signal.'",
+          "requiredItem": "purge_cartridge",
+          "consumeItem": true,
+          "setsFlag": "core_purged",
+          "onUseMessage": "You jam the Purge Cartridge into the monolith. Violet light snaps to clean white as the Vespera-IV carrier wave is burned out of memory. ORPHEUS-7 resets in a flat corporate monotone: 'Quarantine lifted. Comms dish primed for jettison.'",
+          "alreadyUsedMessage": "ORPHEUS-7's core glows clean white, stripped of the planetary signal."
+        }
+      }
+    },
+    "escape_bay": {
+      "name": "Escape Bay",
+      "description": "Two orbital lifeboats sit ready in their rails beside the Kestrel's magnetic clamp override. The master Launch Console waits at the center of the deck. The Quarantine Core is west.",
+      "exits": {
+        "west": { "target": "quarantine_core" }
+      },
+      "items": [],
+      "targets": {
+        "launch_console": {
+          "aliases": ["console", "launch", "override", "pods", "controls"],
+          "description": "Master release for the Kestrel's clamps, the crew cryo-wake sequence, and the comms dish jettison. Requires Director clearance.",
+          "requiredItem": "director_keycard",
+          "consumeItem": false,
+          "triggersEnding": true,
+          "act2Transition": {
+            "nextChapter": "act2_botanical",
+            "flagRequired": "core_purged",
+            "withFlagMessage": "You swipe the keycard. Orpheus jettisons its infected comms dish, wakes the cryo-crew, and drops your armored Lifeboat Pod straight toward Dome 4's coordinates on Vespera-IV to finish the job at the source.",
+            "withoutFlagMessage": "You swipe the keycard and launch an armored Lifeboat Pod without purging ORPHEUS-7. Gravity drags you down toward Dome 4 while your pod radio whispers in your own voice: 'Welcome home.'"
+          },
+          "act3Finale": {
+            "rescueLaunchText": "You swipe the keycard and fire the Escape Bay's long-range Rescue Rocket, tearing free of Relay Station Orpheus toward the corporate Recovery Rover waiting just outside Vespera-IV's orbit."
+          }
+        }
+      }
+    }
+  },
+  "act3Override": {
+    "intro": "Dome 4's Evac Rocket punches through Vespera-IV's upper clouds and hard-docks with Docking Ring 4 on Relay Station Orpheus. The airlock cycles open onto dead silence—save for the station intercom looping a crackled distress call in your own voice: 'Do not break orbit. Come home to Dome 4.'",
+    "rooms": {
+      "docking_ring": {
+        "description": "Violet docking strobes wash over scratched bulkheads. Behind you, Dome 4's Evac Rocket is locked down by Orpheus's magnetic clamps. The Central Atrium lies north.",
+        "items": [],
+        "targets": {
+          "evac_rocket": {
+            "aliases": ["rocket", "evac", "airlock", "ship", "clamps"],
+            "description": "Heavy docking latches hold Dome 4's Evac Rocket fast. They can only be released from the Escape Bay launch console."
+          }
+        }
+      }
+    }
+  },
+  "items": {
+    "tug_slate": {
+      "name": "TUG-OS Link Slate",
+      "aliases": ["slate", "tug-os", "tablet", "comm"],
+      "description": "Your wireless tether to the Kestrel's literal-minded AI. Screen reads: 'Docked at unauthorized corporate asset. Recommend restoring Core power, auditing suspicious audio transmissions, and departing before legal arrives.'",
+      "portable": true
+    },
+    "director_keycard": {
+      "name": "Director's Keycard",
+      "aliases": ["keycard", "card", "badge", "key"],
+      "description": "A magnetic-stripe badge belonging to Station Director M. Kael. Grants access to the Signal Analysis Lab and the Escape Bay Launch Console.",
+      "portable": true
+    },
+    "phase_filter": {
+      "name": "Analog Phase Filter",
+      "aliases": ["filter", "module", "phase"],
+      "description": "A shielded vacuum-tube audio filter built to strip alien carrier waves out of radio telemetry.",
+      "portable": true
+    },
+    "stabilizer_cell": {
+      "name": "Power Stabilizer Cell",
+      "aliases": ["cell", "stabilizer", "battery", "capacitor"],
+      "description": "A heavy industrial capacitor rated to bridge a blown high-voltage station bus.",
+      "portable": true
+    },
+    "purge_cartridge": {
+      "name": "Signal Purge Cartridge",
+      "aliases": ["cartridge", "purge", "tape", "drive"],
+      "description": "A write-once diagnostic tape encoded with the exact inverse frequency needed to scrub the Vespera-IV signal out of ORPHEUS-7.",
+      "portable": true
+    }
+  }
+}

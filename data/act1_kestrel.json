@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "id": "act1_kestrel",
+    "title": "Decaying Orbit",
+    "startRoom": "bridge",
+    "intro": "Magnetic lightning arcs across the cracked viewport of the salvage tug ISV Kestrel. Vespera-IV's magnetosphere just fried your digital avionics, and your orbit is decaying fast. Override the manual thrusters before you burn up in the upper atmosphere.",
+    "meter": {
+      "label": "ALT",
+      "unit": " KM",
+      "start": 160,
+      "critical": 100,
+      "dropPerTurn": 2,
+      "criticalMessage": "At 100 km, the upper atmosphere peels the hull plates away in blinding white plasma. TUG-OS chimes cheerfully: 'Hull temperature now exceeds warranty limits. Have a safe—' Static.",
+      "warnings": [
+        {
+          "threshold": 140,
+          "message": "[ALTITUDE 140 KM] A low metallic groan shudders through the deck plates. TUG-OS announces: 'Advisory: Atmospheric drag detected. Please stow loose mugs.'"
+        },
+        {
+          "threshold": 120,
+          "message": "[ALTITUDE 120 KM] Amber strobes flare across the corridors. Streaks of ionized plasma lick past the viewports."
+        },
+        {
+          "threshold": 108,
+          "message": "[ALTITUDE 108 KM] The deck vibrates violently under your boots. TUG-OS: 'Notice: Unscheduled re-entry imminent. Filing incident report.'"
+        }
+      ]
+    },
+    "ai": {
+      "name": "TUG-OS v4.2",
+      "unknownCommand": "TUG-OS: 'Command not recognized in the Corporate Operations Manual. Please rephrase using approved salvage verbs.'",
+      "lockedExitDefault": "TUG-OS: 'Access denied per Orbital Safety Regulation 12-C.'"
+    }
+  },
+  "rooms": {
+    "bridge": {
+      "name": "Bridge",
+      "description": "Dead holographic displays flicker with magnetic static. Through the viewport, Vespera-IV's crimson storms fill half the sky. A bolted TUG-OS terminal hums on the console. The Nav Alcove is east, and the Central Spine leads south.",
+      "exits": {
+        "south": { "target": "spine" },
+        "east": { "target": "nav_alcove" }
+      },
+      "items": ["clipboard"],
+      "targets": {
+        "ai_terminal": {
+          "aliases": ["terminal", "tug-os", "ai", "console"],
+          "description": "A scratched CRT screen reading: 'TUG-OS v4.2 — SAFE MODE. Main Thruster Relay: OFFLINE. Galley Fire Alarm: ACTIVE. Engine Room: RESTRICTED TO CERTIFIED CHIEF ENGINEER.'"
+        }
+      }
+    },
+    "nav_alcove": {
+      "name": "Nav Alcove",
+      "description": "Digital star charts are dead glass, but an old military-surplus magnetic tape drive still hums on the bulkhead beside a mechanical burn-vector plotter. The Bridge is west.",
+      "exits": {
+        "west": { "target": "bridge" }
+      },
+      "items": [],
+      "targets": {
+        "tape_drive": {
+          "aliases": ["drive", "plotter", "nav", "computer"],
+          "description": "An analog reel-to-reel orbital calculator. Its 'EPHEMERIS TAPE' slot is empty.",
+          "requiredItem": "mag_tape",
+          "consumeItem": true,
+          "setsFlag": "vector_plotted",
+          "onUseMessage": "The reels spin up with a reassuring clack. Brass dials snap into alignment, locking in an escape trajectory. TUG-OS: 'Analog burn solution accepted. Probability of hull vaporization reduced to 14 percent.'",
+          "alreadyUsedMessage": "The analog plotter is already locked onto the clean-break escape vector."
+        }
+      }
+    },
+    "spine": {
+      "name": "Central Spine",
+      "description": "A cramped steel utility corridor running the length of the tug. The Bridge is north, Crew Galley is west, Bunks are east, a ladder leads down to the Cargo Bay, and a heavy blast door blocks the Engine Room to the south.",
+      "exits": {
+        "north": { "target": "bridge" },
+        "west": { "target": "galley" },
+        "down": { "target": "cargo_bay" },
+        "east": {
+          "target": "bunks",
+          "locked": true,
+          "requiredFlag": "fire_cleared",
+          "lockedMessage": "TUG-OS: 'Crew quarters sealed. Active Class-A thermal inferno detected in the Crew Galley. Clear fire hazard before resuming rest periods.'"
+        },
+        "south": {
+          "target": "engine_room",
+          "locked": true,
+          "requiredItem": "engineer_badge",
+          "lockedMessage": "TUG-OS: 'Engine Room blast door locked. Corporate Policy 9-B requires a certified Chief Engineer on deck.'",
+          "unlockMessage": "You hold the grease-stained badge to the scanner. TUG-OS chirps: 'Welcome back, Chief. Your vital signs appear... remarkably absent, but your credentials are valid. Unsealing Engine Room.'"
+        }
+      },
+      "items": []
+    },
+    "galley": {
+      "name": "Crew Galley",
+      "description": "A greasy kitchenette bolted to the hull. Thin gray smoke curls from a jammed toaster on the counter, tripping the overhead sensor. Next to it sits a heavy-duty industrial espresso machine. The Central Spine is east.",
+      "exits": {
+        "east": { "target": "spine" }
+      },
+      "items": [],
+      "targets": {
+        "toaster": {
+          "aliases": ["fire", "smoke", "hazard"],
+          "description": "A charred bagel is wedged inside, smoldering lazily and setting off the smoke detector.",
+          "requiredItem": "extinguisher",
+          "consumeItem": false,
+          "setsFlag": "fire_cleared",
+          "unlocksExit": { "room": "spine", "direction": "east" },
+          "onUseMessage": "A blast of CO2 buries the toaster in white frost. The smoke alarm dies. TUG-OS announces: 'Class-A inferno extinguished. Unsealing Crew Bunks. Please submit a bagel replacement requisition.'",
+          "alreadyUsedMessage": "The toaster is encased in a solid block of CO2 frost."
+        },
+        "espresso_machine": {
+          "aliases": ["espresso", "machine", "coffee"],
+          "description": "A bolted steel monstrosity rated for 40 amps. Through its grille you can see a pristine heavy-gauge analog relay—identical to the tug's thruster starter.",
+          "requiredItem": "pry_bar",
+          "consumeItem": false,
+          "grantsItem": "heavy_relay",
+          "onUseMessage": "You wedge the pry bar behind the casing and heave. The housing pops off with a shriek, and you wrench the Heavy-Gauge Relay free.",
+          "alreadyUsedMessage": "The espresso machine's guts are stripped bare."
+        }
+      }
+    },
+    "bunks": {
+      "name": "Crew Bunks",
+      "description": "Four narrow sleep pods line the starboard bulkhead, their curtains hanging open. An open crew locker rattles with each hull tremor. The Central Spine is west.",
+      "exits": {
+        "west": { "target": "spine" }
+      },
+      "items": ["engineer_badge", "mag_tape"]
+    },
+    "cargo_bay": {
+      "name": "Cargo Bay",
+      "description": "Netted crates of scrap alloys sway under magnetic turbulence. A red safety cabinet hangs open near the ladder leading up to the Central Spine.",
+      "exits": {
+        "up": { "target": "spine" }
+      },
+      "items": ["extinguisher", "pry_bar"]
+    },
+    "engine_room": {
+      "name": "Engine Room",
+      "description": "The deafening hum of the fusion core vibrates in your teeth. On the aft bulkhead sits the open Manual Thruster Panel, its main relay socket blackened and empty. The Central Spine is north.",
+      "exits": {
+        "north": { "target": "spine" }
+      },
+      "items": [],
+      "targets": {
+        "thruster_panel": {
+          "aliases": ["panel", "thrusters", "socket", "thruster"],
+          "description": "The manual ignition bus. Slot a heavy-gauge analog relay here to fire the main thrusters.",
+          "requiredItem": "heavy_relay",
+          "consumeItem": true,
+          "triggersEnding": true,
+          "endings": {
+            "flagRequired": "vector_plotted",
+            "withFlag": {
+              "status": "won_clean",
+              "nextChapter": "act2_station",
+              "message": "You jam the relay home and throw the manual breaker. The main thrusters roar, pinning you to the deck as the analog nav plotter steers the Kestrel cleanly out of the gravity well. Vespera-IV shrinks behind you. TUG-OS: 'Stable orbit achieved. Overtime pay has been denied.' — ENDING: CLEAN BREAK."
+            },
+            "withoutFlag": {
+              "status": "won_crash",
+              "nextChapter": "act2_botanical",
+              "message": "You jam the relay home and throw the breaker blind. The thrusters fire off-axis, arresting your burn-in just enough to turn annihilation into a violent, controlled skid across Vespera-IV's iron-storm plains. You're alive—and stranded on a very strange world. — ENDING: CRASH LANDING."
+            }
+          }
+        }
+      }
+    }
+  },
+  "items": {
+    "clipboard": {
+      "name": "Salvage Clipboard",
+      "aliases": ["clip", "board", "notes", "manifest"],
+      "description": "Scrawled note from the Chief: 'Relay blew. Espresso machine in Galley uses the exact same 40A relay—pry it out. Backup orbital tape is in Bunks if you want a clean escape vector.'",
+      "portable": true
+    },
+    "extinguisher": {
+      "name": "CO2 Extinguisher",
+      "aliases": ["co2", "foam", "fire extinguisher"],
+      "description": "A heavy red canister stamped 'APPROVED FOR GALLEY FIRES AND ROGUE APPLIANCES.'",
+      "portable": true
+    },
+    "pry_bar": {
+      "name": "Heavy Pry Bar",
+      "aliases": ["crowbar", "bar", "prybar"],
+      "description": "Two feet of scarred titanium. Good for opening anything corporate engineering bolted shut.",
+      "portable": true
+    },
+    "heavy_relay": {
+      "name": "Heavy-Gauge Relay",
+      "aliases": ["relay", "switch", "breaker"],
+      "description": "A chunky, 40-amp copper-wound analog relay liberated from the espresso machine. Immune to magnetic interference.",
+      "portable": true
+    },
+    "engineer_badge": {
+      "name": "Chief Engineer's Badge",
+      "aliases": ["badge", "id", "card", "cap"],
+      "description": "A grease-stained lanyard and RFID badge belonging to Chief Engineer R. Vance.",
+      "portable": true
+    },
+    "mag_tape": {
+      "name": "Orbital Ephemeris Tape",
+      "aliases": ["tape", "reel", "mag tape", "ephemeris"],
+      "description": "A shielded magnetic-tape cartridge labeled 'VESPERA-IV ESCAPE VECTORS — ANALOG BACKUP.'",
+      "portable": true
+    }
+  }
+}

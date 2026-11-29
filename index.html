@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decaying Orbit</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="terminal-shell">
+      <header class="status-bar" aria-label="Game status">
+        <div class="status-brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-act" class="act-badge">ACT 1</span>
+          <h1 id="game-title" class="game-title">Loading...</h1>
+        </div>
+        <dl class="status-metrics">
+          <div class="metric">
+            <dt>Room</dt>
+            <dd id="status-room">—</dd>
+          </div>
+          <div class="metric metric-meter" id="meter-gauge">
+            <dt id="status-meter-label">ALT</dt>
+            <dd id="status-meter">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Inventory</dt>
+            <dd id="status-inventory">0</dd>
+          </div>
+        </dl>
+      </header>
+
+      <main
+        id="transcript"
+        class="transcript"
+        role="log"
+        aria-live="polite"
+        aria-label="Story transcript"
+        tabindex="0"
+      ></main>
+
+      <footer class="control-dock">
+        <div class="quick-bar" aria-label="Quick actions">
+          <div id="exit-chips" class="chip-group" aria-label="Available exits"></div>
+          <div class="chip-group utility-chips" aria-label="Utility commands">
+            <button type="button" class="chip chip-utility" data-cmd="look">look</button>
+            <button type="button" class="chip chip-utility" data-cmd="inventory">inventory</button>
+            <button type="button" class="chip chip-utility" data-cmd="help">help</button>
+            <button type="button" class="chip chip-utility" data-cmd="save">save</button>
+            <button type="button" class="chip chip-utility" data-cmd="load">load</button>
+          </div>
+        </div>
+
+        <form id="command-form" class="command-form" autocomplete="off">
+          <label for="command-input" class="prompt-glyph" aria-hidden="true">&gt;</label>
+          <input
+            id="command-input"
+            class="command-input"
+            type="text"
+            name="command"
+            placeholder="Enter command (e.g. south, x terminal, take clipboard)..."
+            aria-label="Command input"
+            spellcheck="false"
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit" class="submit-btn">Send</button>
+        </form>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
