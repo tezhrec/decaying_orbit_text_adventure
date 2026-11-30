@@ -184,6 +184,56 @@ export function getAvailableExits(chaptersOrWorld, state) {
   }));
 }
 
+function matchesDescriptionRule(state, rule) {
+  if (Array.isArray(rule.requiresFlags)) {
+    for (const flag of rule.requiresFlags) {
+      if (!state.flags.includes(flag)) {
+        return false;
+      }
+    }
+  }
+  if (Array.isArray(rule.requiresUsedTargets)) {
+    for (const tKey of rule.requiresUsedTargets) {
+      if (!state.usedTargets.includes(tKey)) {
+        return false;
+      }
+    }
+  }
+  if (Array.isArray(rule.requiresUnlockedExits)) {
+    for (const uKey of rule.requiresUnlockedExits) {
+      if (!state.unlockedExits.includes(uKey)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function resolveRoomDescription(room, state) {
+  if (Array.isArray(room.descriptionStates)) {
+    for (const rule of room.descriptionStates) {
+      if (matchesDescriptionRule(state, rule)) {
+        return rule.description;
+      }
+    }
+  }
+  return room.description;
+}
+
+function resolveTargetDescription(state, roomId, targetId, targetObj) {
+  if (Array.isArray(targetObj.descriptionStates)) {
+    for (const rule of targetObj.descriptionStates) {
+      if (matchesDescriptionRule(state, rule)) {
+        return rule.description;
+      }
+    }
+  }
+  if (!targetObj.repeatable && state.usedTargets.includes(targetKey(roomId, targetId))) {
+    return targetObj.afterUseDescription || targetObj.alreadyUsedMessage || targetObj.description;
+  }
+  return targetObj.description;
+}
+
 export function describeRoom(chaptersOrWorld, state) {
   const chapter = getChapter(chaptersOrWorld, state.chapterId, state.completedChapters);
   const room = chapter?.rooms?.[state.currentRoom];
@@ -191,7 +241,7 @@ export function describeRoom(chaptersOrWorld, state) {
     return ["You are nowhere."];
   }
 
-  const lines = [room.name, room.description];
+  const lines = [room.name, resolveRoomDescription(room, state)];
 
   const itemsHere = state.roomItems[state.currentRoom] || [];
   if (itemsHere.length > 0) {
@@ -660,7 +710,10 @@ export function processCommand(chaptersOrWorld, state, input) {
     }
 
     if (room.targets && room.targets[noun]) {
-      return { output: [room.targets[noun].description], state: nextState };
+      return {
+        output: [resolveTargetDescription(nextState, nextState.currentRoom, noun, room.targets[noun])],
+        state: nextState,
+      };
     }
 
     const roomItems = nextState.roomItems[nextState.currentRoom] || [];

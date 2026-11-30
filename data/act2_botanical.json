@@ -70,6 +70,21 @@
     "main_biodome": {
       "name": "Main Biodome",
       "description": "Towering violet vines choke the curved glass ceiling, pulsing with faint blue arcs of static. A wall of thick Strangler Vines seals the northern archway to the Reactor Root Core. To the south, hardened roots have welded the Landing Pad bulkhead shut. The Airlock Vestibule is west, and the Hydroponics Lab is east.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["vines_pacified"],
+          "requiresUnlockedExits": ["main_biodome:south"],
+          "description": "Towering violet vines cling to the curved glass ceiling, recoiled tight above the clear northern archway to the Reactor Root Core. To the south, sheared petrified roots frame the open Landing Pad hatch. The Airlock Vestibule is west, and the Hydroponics Lab is east."
+        },
+        {
+          "requiresFlags": ["vines_pacified"],
+          "description": "Towering violet vines cling to the curved glass ceiling, recoiled tight above the clear northern archway to the Reactor Root Core. To the south, hardened roots still weld the Landing Pad bulkhead shut. The Airlock Vestibule is west, and the Hydroponics Lab is east."
+        },
+        {
+          "requiresUnlockedExits": ["main_biodome:south"],
+          "description": "Towering violet vines choke the curved glass ceiling, pulsing with faint blue arcs of static. A wall of thick Strangler Vines still seals the northern archway to the Reactor Root Core, while to the south the sheared roots leave the Landing Pad hatch open. The Airlock Vestibule is west, and the Hydroponics Lab is east."
+        }
+      ],
       "exits": {
         "west": { "target": "airlock_vestibule" },
         "east": { "target": "hydroponics_lab" },
@@ -104,6 +119,12 @@
     "hydroponics_lab": {
       "name": "Hydroponics Lab",
       "description": "Rows of cracked growth tanks spill glowing moss across the grating. A dense curtain of golden Spore Mist clogs the northern corridor to the Cryo Seed Vault. A service ladder drops down to the Thermal Sub-Level, and the Main Biodome is west.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["spores_vented"],
+          "description": "Rows of cracked growth tanks spill glowing moss across the grating. Overhead exhaust fans roar steadily, keeping the northern corridor to the Cryo Seed Vault clear of spore mist. A service ladder drops down to the Thermal Sub-Level, and the Main Biodome is west."
+        }
+      ],
       "exits": {
         "west": { "target": "main_biodome" },
         "down": { "target": "thermal_sublevel" },
@@ -118,13 +139,25 @@
       "targets": {
         "spore_curtain": {
           "aliases": ["spores", "mist", "fog", "curtain"],
-          "description": "Swirling golden pollen hanging thick in the humid air. Overhead exhaust ducts are dead—controlled by the thermal manifold below."
+          "description": "Swirling golden pollen hanging thick in the humid air. Overhead exhaust ducts are dead—controlled by the thermal manifold below.",
+          "descriptionStates": [
+            {
+              "requiresFlags": ["spores_vented"],
+              "description": "The overhead exhaust ducts roar, pulling the last wisps of golden pollen out of the corridor. The way north is clear."
+            }
+          ]
         }
       }
     },
     "thermal_sublevel": {
       "name": "Thermal Sub-Level",
       "description": "Sweating geothermal pipes rattle beneath the floor grating. Against the bulkhead sits the main Exhaust Vent Manifold, its valve stem sheared bare. An evac engineer's tool pouch lies near the ladder leading up to the Hydroponics Lab.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["spores_vented"],
+          "description": "Sweating geothermal pipes rattle beneath the floor grating. Against the bulkhead, the Exhaust Vent Manifold roars with steam, its iron handwheel cranked wide open. A ladder leads up to the Hydroponics Lab."
+        }
+      ],
       "exits": {
         "up": { "target": "hydroponics_lab" }
       },
@@ -159,6 +192,12 @@
     "reactor_core": {
       "name": "Reactor Root Core",
       "description": "Heat washes over your visor. Dome 4's fusion reactor is completely wrapped in a colossal, pulsing Root Nexus that drinks raw current and beams violet lightning straight up through the cracked dome roof toward orbit. The Main Biodome is south.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["storm_silenced"],
+          "description": "Frost crunches underfoot. Dome 4's fusion reactor hums cleanly on standby beneath a silent, glistening shell of blue ice encasing the frozen Root Nexus. Through the cracked dome roof, Vespera-IV's crimson sky is finally clear. The Main Biodome is south."
+        }
+      ],
       "exits": {
         "south": { "target": "main_biodome" }
       },

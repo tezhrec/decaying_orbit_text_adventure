@@ -282,4 +282,42 @@ describe("3-Act Complete Arc Walkthroughs", () => {
     assert.equal(act2bLoss.state.meter, 0);
     assert.equal(act2bLoss.state.status, "lost");
   });
+
+  it("6. Dynamic room and target descriptions update after player actions across all chapters", () => {
+    // Act 1: Galley toaster & espresso machine update on look & examine
+    let s1 = runCommands(createInitialState(chapters, "act1_kestrel"), [
+      "s", "d", "take co2", "take bar", "u", "w",
+    ]).state;
+    const beforeGalley = processCommand(chapters, s1, "look").output.join(" ");
+    assert.ok(beforeGalley.includes("Thin gray smoke curls from a jammed toaster"));
+
+    s1 = processCommand(chapters, s1, "use co2 on toaster").state;
+    const afterFire = processCommand(chapters, s1, "look").output.join(" ");
+    assert.ok(afterFire.includes("buried under a crust of CO2 frost"));
+    assert.ok(!afterFire.includes("Thin gray smoke"));
+    const xToaster = processCommand(chapters, s1, "x toaster").output.join(" ");
+    assert.ok(xToaster.includes("solid block of CO2 frost"));
+
+    s1 = processCommand(chapters, s1, "use bar on relay").state;
+    const afterBoth = processCommand(chapters, s1, "look").output.join(" ");
+    assert.ok(afterBoth.includes("pried-open espresso machine hangs gutted"));
+    const xEspresso = processCommand(chapters, s1, "x espresso").output.join(" ");
+    assert.ok(xEspresso.includes("stripped bare"));
+
+    // Act 2A: Comms Deck updates after phase filter
+    let s2a = runCommands(createInitialState(chapters, "act2_station"), [
+      "n", "w", "d", "take filter", "u", "e", "e",
+    ]).state;
+    assert.ok(processCommand(chapters, s2a, "look").output.join(" ").includes("your own synthesized voice"));
+    s2a = processCommand(chapters, s2a, "use filter on scrubber").state;
+    assert.ok(processCommand(chapters, s2a, "look").output.join(" ").includes("clean white static"));
+
+    // Act 2B: Main Biodome updates after UV lamp
+    let s2b = runCommands(createInitialState(chapters, "act2_botanical"), [
+      "take uv", "e", "e",
+    ]).state;
+    assert.ok(processCommand(chapters, s2b, "look").output.join(" ").includes("seals the northern archway"));
+    s2b = processCommand(chapters, s2b, "use uv on vines").state;
+    assert.ok(processCommand(chapters, s2b, "look").output.join(" ").includes("recoiled tight above the clear northern archway"));
+  });
 });

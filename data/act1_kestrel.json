@@ -44,13 +44,30 @@
       "targets": {
         "ai_terminal": {
           "aliases": ["terminal", "tug-os", "ai", "console"],
-          "description": "A scratched CRT screen reading: 'TUG-OS v4.2 — SAFE MODE. Main Thruster Relay: OFFLINE. Galley Fire Alarm: ACTIVE. Engine Room: RESTRICTED TO CERTIFIED CHIEF ENGINEER.'"
+          "description": "A scratched CRT screen reading: 'TUG-OS v4.2 — SAFE MODE. Main Thruster Relay: OFFLINE. Galley Fire Alarm: ACTIVE. Engine Room: RESTRICTED TO CERTIFIED CHIEF ENGINEER.'",
+          "descriptionStates": [
+            {
+              "requiresFlags": ["fire_cleared"],
+              "requiresUnlockedExits": ["spine:south"],
+              "description": "A scratched CRT screen reading: 'TUG-OS v4.2 — SAFE MODE. Main Thruster Relay: OFFLINE. Galley Fire Alarm: CLEARED. Engine Room: UNSEALED.'"
+            },
+            {
+              "requiresFlags": ["fire_cleared"],
+              "description": "A scratched CRT screen reading: 'TUG-OS v4.2 — SAFE MODE. Main Thruster Relay: OFFLINE. Galley Fire Alarm: CLEARED. Engine Room: RESTRICTED TO CERTIFIED CHIEF ENGINEER.'"
+            }
+          ]
         }
       }
     },
     "nav_alcove": {
       "name": "Nav Alcove",
       "description": "Digital star charts are dead glass, but an old military-surplus magnetic tape drive still hums on the bulkhead beside a mechanical burn-vector plotter. The Bridge is west.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["vector_plotted"],
+          "description": "Digital star charts are dead glass, but the magnetic tape drive spins steadily on the bulkhead with its brass burn-vector dials locked onto an escape trajectory. The Bridge is west."
+        }
+      ],
       "exits": {
         "west": { "target": "bridge" }
       },
@@ -70,6 +87,12 @@
     "spine": {
       "name": "Central Spine",
       "description": "A cramped steel utility corridor running the length of the tug. The Bridge is north, Crew Galley is west, Bunks are east, a ladder leads down to the Cargo Bay, and a heavy blast door blocks the Engine Room to the south.",
+      "descriptionStates": [
+        {
+          "requiresUnlockedExits": ["spine:south"],
+          "description": "A cramped steel utility corridor running the length of the tug. The Bridge is north, Crew Galley is west, Bunks are east, a ladder leads down to the Cargo Bay, and the unsealed blast door stands open to the Engine Room to the south."
+        }
+      ],
       "exits": {
         "north": { "target": "bridge" },
         "west": { "target": "galley" },
@@ -93,6 +116,21 @@
     "galley": {
       "name": "Crew Galley",
       "description": "A greasy kitchenette bolted to the hull. Thin gray smoke curls from a jammed toaster on the counter, tripping the overhead sensor. Next to it sits a heavy-duty industrial espresso machine. The Central Spine is east.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["fire_cleared"],
+          "requiresUsedTargets": ["galley:espresso_machine"],
+          "description": "A greasy kitchenette bolted to the hull. The jammed toaster sits encased in CO2 frost beneath a silent smoke sensor, and the pried-open espresso machine hangs gutted beside it. The Central Spine is east."
+        },
+        {
+          "requiresFlags": ["fire_cleared"],
+          "description": "A greasy kitchenette bolted to the hull. The toaster is buried under a crust of CO2 frost and the smoke has cleared. Next to it sits a heavy-duty industrial espresso machine. The Central Spine is east."
+        },
+        {
+          "requiresUsedTargets": ["galley:espresso_machine"],
+          "description": "A greasy kitchenette bolted to the hull. Thin gray smoke curls from a jammed toaster on the counter, tripping the overhead sensor. Beside it, the espresso machine hangs pried open and gutted. The Central Spine is east."
+        }
+      ],
       "exits": {
         "east": { "target": "spine" }
       },

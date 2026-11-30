@@ -51,6 +51,12 @@
     "central_atrium": {
       "name": "Central Atrium",
       "description": "A circular glass dome overlooking Vespera-IV's churning crimson storms. Corridors branch west to the Cryo-Stasis Bay, east to the Comms Deck, and south to Docking Ring 4. A heavy blast door marked QUARANTINE CORE sits dark to the north.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["power_rerouted"],
+          "description": "A circular glass dome overlooking Vespera-IV's churning crimson storms. Corridors branch west to the Cryo-Stasis Bay, east to the Comms Deck, and south to Docking Ring 4. To the north, the powered Quarantine Core blast door stands open."
+        }
+      ],
       "exits": {
         "south": { "target": "docking_ring" },
         "west": { "target": "cryo_bay" },
@@ -88,6 +94,12 @@
     "sub_level_reactor": {
       "name": "Sub-Level Reactor",
       "description": "A cramped mechanical crawlspace vibrating with transformer hum. The Main Power Bus sparks weakly beside a rack of analog signal gear. A ladder climbs up to the Cryo-Stasis Bay.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["power_rerouted"],
+          "description": "A cramped mechanical crawlspace vibrating with steady transformer hum. The fresh Stabilizer Cell glows green inside the Main Power Bus beside a rack of analog signal gear. A ladder climbs up to the Cryo-Stasis Bay."
+        }
+      ],
       "exits": {
         "up": { "target": "cryo_bay" }
       },
@@ -108,6 +120,12 @@
     "comms_deck": {
       "name": "Comms Deck",
       "description": "Walls of spinning telemetry tapes and an echoing Signal Scrubber console. Through the speakers, your own synthesized voice loops endlessly: 'Do not break orbit. Come home to Dome 4.' The Central Atrium is west, and a keycard door leads north to the Signal Analysis Lab.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["signal_traced"],
+          "description": "Walls of spinning telemetry tapes surround the Signal Scrubber console, which now hisses with clean white static—the mimicked voice stripped away. The Central Atrium is west, and a door leads north to the Signal Analysis Lab."
+        }
+      ],
       "exits": {
         "west": { "target": "central_atrium" },
         "north": {
@@ -149,6 +167,12 @@
     "quarantine_core": {
       "name": "Quarantine Core",
       "description": "A chilled server vault dominated by ORPHEUS-7's glowing violet monolith. The AI's cooling fans whisper like breathing. The Central Atrium is south, and an unsealed airlock leads east to the Escape Bay.",
+      "descriptionStates": [
+        {
+          "requiresFlags": ["core_purged"],
+          "description": "A chilled server vault dominated by ORPHEUS-7's monolith, now glowing clean corporate white with the planetary carrier wave burned out of memory. The Central Atrium is south, and an unsealed airlock leads east to the Escape Bay."
+        }
+      ],
       "exits": {
         "south": { "target": "central_atrium" },
         "east": { "target": "escape_bay" }
